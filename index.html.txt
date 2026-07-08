@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساعد طلبات باسكت</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f7f6; margin: 20px; }
+        .container { max-width: 600px; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h2 { color: #075e54; }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        input, select { width: 100%; padding: 8px; margin-top: 5px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { background-color: #25d366; color: white; padding: 10px 15px; border: none; border-radius: 4px; cursor: pointer; margin-top: 15px; font-size: 16px; width: 100%; }
+        button:hover { background-color: #128c7e; }
+        .result-box { margin-top: 20px; padding: 15px; background: #e1ffc7; border-radius: 4px; display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>🚀 لوحة تحكم رسائل "باسكت" السريعة</h2>
+    
+    <label>رقم هاتف العميل (بالكود الدولي مثلاً 2010xxxx):</label>
+    <input type="text" id="phone" placeholder="201000000000">
+
+    <label>وقت التحية:</label>
+    <select id="greeting">
+        <option value="صباح الخير">صباح الخير</option>
+        <option value="مساء الخير">مساء الخير</option>
+    </select>
+
+    <label>اسم مسؤول المبيعات:</label>
+    <input type="text" id="agentName" value="عبده">
+
+    <label>اسم جهاز التمارين:</label>
+    <input type="text" id="productName" placeholder="جهاز تمارين الرجلين والجسم ميني ستيبير رياضي">
+
+    <label>إجمالي الطلب (بالجنيه):</label>
+    <input type="number" id="price" placeholder="1775">
+
+    <label>إضافات ومميزات:</label>
+    <input type="text" id="features" value="التوصيل مجاني + دفع عند الاستلام">
+
+    <button onclick="generateWhatsApp()">إرسال عبر الواتساب فوراً 💬</button>
+</div>
+
+<script>
+function generateWhatsApp() {
+    const phone = document.getElementById('phone').value;
+    const greeting = document.getElementById('greeting').value;
+    const agentName = document.getElementById('agentName').value;
+    const productName = document.getElementById('productName').value;
+    const price = document.getElementById('price').value;
+    const features = document.getElementById('features').value;
+
+    // بناء نص الرسالة الاحترافي بالتنسيق المغلق للواتساب
+    let message = `${greeting} يافندم مع حضرتك ${agentName} من شركة باسكت للمنتجات الطبية والرياضية 🌸\n\n`;
+    message += `حضرتك سجلت طلب جهاز *${productName}*\n`;
+    message += `إجمالي الطلب: *${price} جنيه* + ${features}\n\n`;
+    message += `هل تريد تأكيد الطلب؟\n`;
+    message += `1️⃣ تأكيد الطلب\n`;
+    message += `2️⃣ إلغاء الطلب\n`;
+    message += `3️⃣ تأجيل الطلب لموعد آخر`;
+
+    // ترميز النص ليتوافق مع الروابط
+    const encodedMessage = encodeURIComponent(message);
+    
+    // فتح الرابط مباشرة
+    if(phone) {
+        window.open(`https://wa.me/${phone}?text=${encodedMessage}`, '_blank');
+    } else {
+        window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+    }
+}
+</script>
+
+</body>
+</html>
